@@ -39,14 +39,13 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
   - dados de demonstração: Espaço Demo com massagem relaxante, drenagem linfática, pedras quentes e quick massage;
     massagistas Carla (dona), Rafael e Juliana; produtos como óleo de massagem e vela aromática;
   - o painel (Angular) mantém o visual "Dub" da Barbearia (só textos e exemplos mudaram).
-- **Publicação automática preparada, mas ainda não ligada:** `.github/workflows/publicar.yml` chama o workflow
-  central `AdrianoBianchiCros/publicar-hostgator` (criado localmente em `../publicar-hostgator`, ainda sem repositório
-  no GitHub). Veja [Publicação](#publicação-hostgator).
-- **Próximo passo:** (1) criar no GitHub os repositórios `publicar-hostgator` e `Massagista` e dar push;
-  (2) cadastrar os Secrets e a variável no repositório `Massagista`; (3) fazer a
-  [primeira instalação no servidor](#primeira-instalação-no-servidor-uma-vez); (4) rodar a publicação à mão uma vez;
-  (5) criar o administrador (`admin:criar`) e cadastrar o primeiro espaço; (6) incluir o sistema na vitrine
-  (`vitrine/index.html` da Barbearia, lista `SISTEMAS`).
+- **Publicação automática própria (27/11/2026):** `.github/workflows/publicar.yml` tem todos os passos dentro dele,
+  como na Barbearia (decisão do dono do produto: cada repositório com o seu envio, sem workflow central). Servidor já
+  preparado com `primeira-instalacao.sh` (banco `adri0667_massagista`, pastas, `.env`, `index.php`/`.htaccess`, link
+  `storage` e cron, via `servidor/primeira-instalacao.sh`); Secrets cadastrados no GitHub.
+- **Próximo passo:** (1) rodar a publicação à mão uma vez (Actions › Publicar na HostGator › Run workflow);
+  (2) criar o administrador (`admin:criar`) e cadastrar o primeiro espaço; (3) conferir no `.env` do servidor
+  e-mail, `PIX_*` e `PLATAFORMA_*`; (4) incluir o sistema na vitrine (`vitrine/index.html` da Barbearia, lista `SISTEMAS`).
 - **Herdado da Barbearia e que vale conferir aqui:** WhatsApp em modo de teste (`WHATSAPP_DRIVER=log`); os modelos de
   mensagem da Meta precisam ser aprovados de novo para este sistema; `PLATAFORMA_*`, `PIX_*` e e-mail no `.env` do servidor.
 
@@ -333,28 +332,23 @@ alterado**: o sistema fica no subdomínio `app`, em `app.rossum.com.br/saas/mass
 ### Publicação automática (GitHub Actions)
 
 `.github/workflows/publicar.yml` roda a cada push na `main` (ou à mão, em Actions › Publicar na HostGator › Run
-workflow) e chama o workflow central **`AdrianoBianchiCros/publicar-hostgator`** com `sistema: massagista` e
-`secrets: inherit`. O central faz: testes da API e do painel (se falharem, nada é enviado) → `composer install
+workflow) com todos os passos no próprio arquivo, no mesmo modelo da Barbearia: testes da API e do painel (se falharem, nada é enviado) → `composer install
 --no-dev` e `ng build` → `artisan down` → rsync de `api/` (com `--delete`, sem tocar em `.env`, `storage/`,
 `bootstrap/cache/` e `public/`), de `api/public/` (sem `--delete`; `index.php`, `.htaccess` e `storage` do servidor
 ficam intactos) e do painel → `migrate --force`, `config:cache`, `route:cache` → `artisan up` → confere `/up`.
 
 **Para ligar (uma vez):**
 
-1. **Repositório central:** criar no GitHub `AdrianoBianchiCros/publicar-hostgator` e dar push da pasta
-   `../publicar-hostgator` (já tem o commit pronto). Se for privado: Settings › Actions › General › Access ›
-   "Accessible from repositories owned by the user".
-2. **Este repositório:** criar `AdrianoBianchiCros/Massagista` e dar push
-   (`git remote add origin https://github.com/AdrianoBianchiCros/Massagista.git` e `git push -u origin main`).
-3. **Secrets** (Settings › Secrets and variables › Actions), **os mesmos valores da Barbearia**:
+1. **Repositório:** `AdrianoBianchiCros/Massagista` (já criado).
+2. **Secrets** (Settings › Secrets and variables › Actions), **os mesmos valores da Barbearia**:
    - `SSH_HOST` = **IP do servidor** (`50.116.112.97`), não um domínio (com domínio, a troca para rossum.com.br
      derrubou a publicação da Barbearia); `SSH_PORT`; `SSH_USER` (`adri0667`);
    - `SSH_KEY`: a chave privada de publicação (pode ser a mesma da Barbearia; ou criar uma só para este sistema com
      `ssh-keygen -t ed25519 -f massagista-deploy -N "" -C "github-actions"` e autorizar a `.pub` no cPanel);
    - `SSH_KNOWN_HOSTS`: a **linha da chave ED25519** do servidor (saída de `ssh-keyscan -p PORTA SERVIDOR`, a linha
      `... ssh-ed25519 AAAA...`), **não** a impressão digital `SHA256:...`.
-4. **Variável:** `PUBLICAR_AUTOMATICO` = `true`. Enquanto não for `true`, o push só roda os testes.
-5. Seguir a [primeira instalação no servidor](#primeira-instalação-no-servidor-uma-vez), que inclui rodar o workflow
+3. **Variável:** `PUBLICAR_AUTOMATICO` = `true`. Enquanto não for `true`, o push só roda os testes.
+4. Seguir a [primeira instalação no servidor](#primeira-instalação-no-servidor-uma-vez), que inclui rodar o workflow
    à mão uma vez (a primeira envia o `vendor` inteiro e demora mais).
 
 **Se der erro:** "O servidor recusou a chave" → o "Autorizar" do cPanel pode não ter gravado a chave: conferir
@@ -365,6 +359,10 @@ colar de novo a linha ED25519.
 ### Primeira instalação no servidor (uma vez)
 
 Pelo cPanel e pelo Terminal do cPanel (ou SSH). PHP: `/opt/cpanel/ea-php83/root/usr/bin/php`.
+
+**Atalho (feito em 27/11/2026):** o script `servidor/primeira-instalacao.sh` faz os passos 2 a 5, 7 e 9 abaixo de uma
+vez, usando a Barbearia como modelo. No Terminal do cPanel: copiar o arquivo para a pasta pessoal e rodar
+`bash primeira-instalacao.sh massagista`. Os passos abaixo ficam como referência do que ele faz.
 
 1. **PHP 8.3:** o subdomínio `app.rossum.com.br` já usa PHP 8.3 no MultiPHP Manager (configurado para a
    Barbearia). Conferir; **não** usar `AddHandler` no `.htaccess` (na HostGator ele fez todo `.php` responder 404).
