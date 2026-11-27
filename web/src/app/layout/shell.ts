@@ -190,7 +190,7 @@ export class Shell {
     );
   });
   protected readonly icones = ICONES;
-  /** Endereço da página pública do espaço, por exemplo app.abianchitech.com/saas/massagista/{slug}. */
+  /** Endereço da página pública do espaço, por exemplo app.rossum.com.br/saas/massagista/{slug}. */
   protected readonly enderecoPagina = computed(() => `${ENDERECO_SITE}/${this.sessao()?.empresa.slug ?? ''}`);
 
   /** Aviso de vencimento do plano para o dono (a API só manda o prazo para ele). */

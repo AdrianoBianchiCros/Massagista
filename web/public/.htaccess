@@ -1,4 +1,4 @@
-# Painel em app.abianchitech.com/saas/massagista/painel: rotas do Angular vão para o index.html
+# Painel em app.rossum.com.br/saas/massagista/painel: rotas do Angular vão para o index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /saas/massagista/painel/

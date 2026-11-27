@@ -30,7 +30,8 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
   - "barbearia" virou **espaço** e "barbeiro" virou **massagista** em textos, rotas, classes, telas e testes
     (ex.: `/api/admin/espacos`, `/painel/massagista`, `EspacoController`, `MassagistaController`, perfil `massagista`),
     com a concordância dos textos ajustada (o espaço, do espaço, novo espaço, suspenso…);
-  - nome do sistema nas URLs e no servidor: **`massagista`** (`app.abianchitech.com/saas/massagista`);
+  - nome do sistema nas URLs e no servidor: **`massagista`** (`app.rossum.com.br/saas/massagista`; o domínio antigo
+    `app.abianchitech.com` saiu do ar em 27/11/2026 e a marca passou a ser **Rossum**);
   - **visual de spa** na página pública, no link do cliente e na tela de entrada do painel: verde-floresta e areia,
     fonte **Cormorant Garamond** (servida pelo próprio sistema, como as outras), círculo de respiração no lugar do
     poste de barbeiro, fotos de massagem do Unsplash (`api/public/img/pagina/CREDITOS.txt`) e textos novos
@@ -174,7 +175,7 @@ Na ordem das etapas do documento v4 da Barbearia (seção 7). ✅ = feito · ⏳
 - ✅ Base multiempresa, login, cadastros, agenda com disponibilidade e bloqueios
 - ✅ Página do espaço com agendamento online
 - ⏳ **WhatsApp real:** código pronto, falta a conta da Meta, os modelos aprovados e a publicação com HTTPS
-- ⏳ **Publicação na HostGator** em `app.abianchitech.com/saas/massagista`: workflow pronto, falta criar os repositórios,
+- ⏳ **Publicação na HostGator** em `app.rossum.com.br/saas/massagista`: workflow pronto, falta criar os repositórios,
   os Secrets e fazer a primeira instalação (veja [Publicação](#publicação-hostgator))
 - ⬜ Medir a taxa de faltas antes e depois (é o principal argumento de venda)
 
@@ -312,22 +313,22 @@ Para restringir uma rota por perfil, use `->middleware('perfil:dono,recepcao')`.
 
 ## Publicação (HostGator)
 
-Mesmo servidor e mesmo padrão da Barbearia. O site principal (`abianchitech.com`, pasta `public_html`) **não é
-alterado**: o sistema fica no subdomínio `app`, em `app.abianchitech.com/saas/massagista`.
+Mesmo servidor e mesmo padrão da Barbearia. O site principal (`rossum.com.br`) **não é
+alterado**: o sistema fica no subdomínio `app`, em `app.rossum.com.br/saas/massagista`.
 
 | Endereço | O que é |
 |---|---|
-| `app.abianchitech.com/saas/massagista/painel` | Painel Angular (dono, recepção; massagista em `/painel/massagista`) |
-| `app.abianchitech.com/saas/massagista/painel/admin` | Área do administrador da plataforma |
-| `app.abianchitech.com/saas/massagista/{slug}` | Página de cada espaço com agendamento online |
-| `app.abianchitech.com/saas/massagista/a/{token}` | Link do cliente |
-| `app.abianchitech.com/saas/massagista/api` | API |
+| `app.rossum.com.br/saas/massagista/painel` | Painel Angular (dono, recepção; massagista em `/painel/massagista`) |
+| `app.rossum.com.br/saas/massagista/painel/admin` | Área do administrador da plataforma |
+| `app.rossum.com.br/saas/massagista/{slug}` | Página de cada espaço com agendamento online |
+| `app.rossum.com.br/saas/massagista/a/{token}` | Link do cliente |
+| `app.rossum.com.br/saas/massagista/api` | API |
 
 | Pasta no servidor (`/home4/adri0667`) | Conteúdo |
 |---|---|
 | `saas/massagista` | Laravel (código, `vendor`, `.env`), fora da pasta pública |
-| `app.abianchitech.com/saas/massagista` | Conteúdo de `api/public` + link `storage` |
-| `app.abianchitech.com/saas/massagista/painel` | Painel compilado (`web/dist/web/browser`) |
+| `app.rossum.com.br/saas/massagista` | Conteúdo de `api/public` + link `storage` |
+| `app.rossum.com.br/saas/massagista/painel` | Painel compilado (`web/dist/web/browser`) |
 
 ### Publicação automática (GitHub Actions)
 
@@ -346,7 +347,8 @@ ficam intactos) e do painel → `migrate --force`, `config:cache`, `route:cache`
 2. **Este repositório:** criar `AdrianoBianchiCros/Massagista` e dar push
    (`git remote add origin https://github.com/AdrianoBianchiCros/Massagista.git` e `git push -u origin main`).
 3. **Secrets** (Settings › Secrets and variables › Actions), **os mesmos valores da Barbearia**:
-   - `SSH_HOST`, `SSH_PORT`, `SSH_USER` (`adri0667`);
+   - `SSH_HOST` = **IP do servidor** (`50.116.112.97`), não um domínio (com domínio, a troca para rossum.com.br
+     derrubou a publicação da Barbearia); `SSH_PORT`; `SSH_USER` (`adri0667`);
    - `SSH_KEY`: a chave privada de publicação (pode ser a mesma da Barbearia; ou criar uma só para este sistema com
      `ssh-keygen -t ed25519 -f massagista-deploy -N "" -C "github-actions"` e autorizar a `.pub` no cPanel);
    - `SSH_KNOWN_HOSTS`: a **linha da chave ED25519** do servidor (saída de `ssh-keyscan -p PORTA SERVIDOR`, a linha
@@ -364,7 +366,7 @@ colar de novo a linha ED25519.
 
 Pelo cPanel e pelo Terminal do cPanel (ou SSH). PHP: `/opt/cpanel/ea-php83/root/usr/bin/php`.
 
-1. **PHP 8.3:** o subdomínio `app.abianchitech.com` já usa PHP 8.3 no MultiPHP Manager (configurado para a
+1. **PHP 8.3:** o subdomínio `app.rossum.com.br` já usa PHP 8.3 no MultiPHP Manager (configurado para a
    Barbearia). Conferir; **não** usar `AddHandler` no `.htaccess` (na HostGator ele fez todo `.php` responder 404).
 2. **Banco MySQL** (cPanel › Bancos de dados MySQL): criar `adri0667_massagista` e dar ao usuário `adri0667_abianchi`
    (ou a um usuário novo) **todos os privilégios** nele.
@@ -373,19 +375,19 @@ Pelo cPanel e pelo Terminal do cPanel (ou SSH). PHP: `/opt/cpanel/ea-php83/root/
    cd /home4/adri0667/saas && mkdir -p massagista/bootstrap/cache massagista/storage/logs \
      massagista/storage/app/public massagista/storage/app/private \
      massagista/storage/framework/cache/data massagista/storage/framework/sessions massagista/storage/framework/views
-   mkdir -p /home4/adri0667/app.abianchitech.com/saas/massagista/painel
+   mkdir -p /home4/adri0667/app.rossum.com.br/saas/massagista/painel
    ```
 4. **`.env`** em `/home4/adri0667/saas/massagista/.env` (copiar o `.env` da Barbearia e trocar o que muda):
-   - `APP_NAME=Massagista`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://app.abianchitech.com/saas/massagista`;
+   - `APP_NAME=Massagista`, `APP_ENV=production`, `APP_DEBUG=false`, `APP_URL=https://app.rossum.com.br/saas/massagista`;
    - `APP_KEY`: gerar um novo no PC com `cd api; php artisan key:generate --show` (não reaproveitar o da Barbearia);
    - `DB_CONNECTION=mysql`, `DB_DATABASE=adri0667_massagista`, `DB_USERNAME`, `DB_PASSWORD="..."` (**entre aspas**);
-   - `FRONTEND_URL=https://app.abianchitech.com`, `PAINEL_URL=https://app.abianchitech.com/saas/massagista/painel`,
+   - `FRONTEND_URL=https://app.rossum.com.br`, `PAINEL_URL=https://app.rossum.com.br/saas/massagista/painel`,
      `QUEUE_CONNECTION=database`;
    - e-mail pelo Titan, igual à Barbearia (`MAIL_HOST=smtp.titan.email`, `MAIL_PORT=465`, `MAIL_SCHEME=smtps`,
      `MAIL_USERNAME=nao-responda@abianchitech.com`, `MAIL_PASSWORD='senha de app'` entre aspas simples,
      `MAIL_FROM_ADDRESS` igual ao usuário, `MAIL_FROM_NAME="Massagista"`);
    - `PLATAFORMA_*` (contrato e rodapé legal), `PIX_CHAVE`, `PIX_RECEBEDOR`, `PIX_CIDADE`, `WHATSAPP_DRIVER=log`;
-5. **`index.php` e `.htaccess` públicos** em `/home4/adri0667/app.abianchitech.com/saas/massagista/` (o workflow
+5. **`index.php` e `.htaccess` públicos** em `/home4/adri0667/app.rossum.com.br/saas/massagista/` (o workflow
    nunca os sobrescreve): copiar de `api/public/` e ajustar:
    - no `index.php`, trocar os três `__DIR__.'/../` por `__DIR__.'/../../../saas/massagista/`
      (`storage/framework/maintenance.php`, `vendor/autoload.php` e `bootstrap/app.php`);
@@ -394,7 +396,7 @@ Pelo cPanel e pelo Terminal do cPanel (ou SSH). PHP: `/opt/cpanel/ea-php83/root/
    pastas que faltarem, envia código, `vendor`, pasta pública e painel e roda as migrations no banco novo.
 7. **Link `storage`** (logos e fotos enviadas; o `php artisan storage:link` não serve nessa estrutura):
    ```bash
-   ln -s /home4/adri0667/saas/massagista/storage/app/public /home4/adri0667/app.abianchitech.com/saas/massagista/storage
+   ln -s /home4/adri0667/saas/massagista/storage/app/public /home4/adri0667/app.rossum.com.br/saas/massagista/storage
    ```
 8. **Permissões:** 755 nas pastas e 644 nos arquivos (`storage` e `bootstrap/cache` graváveis pelo usuário).
 9. **Cron** (cPanel › Cron Jobs, **uma vez por minuto**, `* * * * *`):
@@ -404,10 +406,10 @@ Pelo cPanel e pelo Terminal do cPanel (ou SSH). PHP: `/opt/cpanel/ea-php83/root/
    Roda os lembretes, os avisos de vencimento e a fila de e-mails.
 10. **Administrador da plataforma:**
     `cd /home4/adri0667/saas/massagista && /opt/cpanel/ea-php83/root/usr/bin/php artisan admin:criar SEU@EMAIL "Seu Nome"`.
-11. **Conferir:** `https://app.abianchitech.com/saas/massagista/up` mostra "Application up"; entrar em
+11. **Conferir:** `https://app.rossum.com.br/saas/massagista/up` mostra "Application up"; entrar em
     `/saas/massagista/painel/admin` e cadastrar o primeiro espaço. Não usar `--seed` em produção.
 
 **HTTPS:** o AutoSSL do subdomínio `app` já cobre `/saas/massagista` (a Meta exige HTTPS no webhook do WhatsApp:
-`https://app.abianchitech.com/saas/massagista/api/webhooks/whatsapp`).
+`https://app.rossum.com.br/saas/massagista/api/webhooks/whatsapp`).
 
 Depois de mudar o `.env` no servidor, sempre rodar `config:clear` e `config:cache`: com o cache ligado, o Laravel ignora o `.env`.

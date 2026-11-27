@@ -14,7 +14,7 @@ rode sempre a etapa 1.
 
 ## Regras (obrigatórias)
 
-- **Nunca** teste em produção (`app.abianchitech.com`) nem acesse o servidor da HostGator. Só ambiente local.
+- **Nunca** teste em produção (`app.rossum.com.br`) nem acesse o servidor da HostGator. Só ambiente local.
 - **Nunca** use o banco local do dia a dia (`api/database/database.sqlite`). Use o banco isolado da etapa 2.
 - **Não corrija** código, não faça commit nem push. Se o usuário pedir a correção depois, aí sim.
 - **Não envie** e-mail nem WhatsApp de verdade: sempre `MAIL_MAILER=log` e `WHATSAPP_DRIVER=log`.
