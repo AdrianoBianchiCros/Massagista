@@ -23,7 +23,7 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
 
 ## Onde paramos
 
-*Atualizado em 27/11/2026 · ainda não publicado · 191 testes na API · 9 testes no painel*
+*Atualizado em 27/11/2026 · publicado em https://app.rossum.com.br/saas/massagista · 191 testes na API · 9 testes no painel*
 
 - **Sistema criado a partir da Barbearia (27/11/2026):** todo o código da Barbearia (versão de 23/11/2026, commit
   `028635d`) foi copiado e adaptado:
@@ -43,9 +43,12 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
   como na Barbearia (decisão do dono do produto: cada repositório com o seu envio, sem workflow central). Servidor já
   preparado com `primeira-instalacao.sh` (banco `adri0667_massagista`, pastas, `.env`, `index.php`/`.htaccess`, link
   `storage` e cron, via `servidor/primeira-instalacao.sh`); Secrets cadastrados no GitHub.
-- **Próximo passo:** (1) rodar a publicação à mão uma vez (Actions › Publicar na HostGator › Run workflow);
-  (2) criar o administrador (`admin:criar`) e cadastrar o primeiro espaço; (3) conferir no `.env` do servidor
-  e-mail, `PIX_*` e `PLATAFORMA_*`; (4) incluir o sistema na vitrine (`vitrine/index.html` da Barbearia, lista `SISTEMAS`).
+- **Publicado em 27/11/2026:** primeira publicação pelo GitHub Actions concluída e administrador da plataforma
+  criado (`admin:criar`). O job Publicar roda a cada push na `main` com os testes passando (só não roda com a
+  variável de repositório `PUBLICAR_AUTOMATICO = false`).
+- **Próximo passo:** (1) cadastrar o primeiro espaço em `/painel/admin` e testar um agendamento de ponta a ponta
+  pela página pública; (2) conferir no `.env` do servidor e-mail, `PIX_*` e `PLATAFORMA_*` (vieram da Barbearia);
+  (3) incluir o sistema na vitrine (`vitrine/index.html` da Barbearia, lista `SISTEMAS`).
 - **Herdado da Barbearia e que vale conferir aqui:** WhatsApp em modo de teste (`WHATSAPP_DRIVER=log`); os modelos de
   mensagem da Meta precisam ser aprovados de novo para este sistema; `PLATAFORMA_*`, `PIX_*` e e-mail no `.env` do servidor.
 
@@ -174,8 +177,7 @@ Na ordem das etapas do documento v4 da Barbearia (seção 7). ✅ = feito · ⏳
 - ✅ Base multiempresa, login, cadastros, agenda com disponibilidade e bloqueios
 - ✅ Página do espaço com agendamento online
 - ⏳ **WhatsApp real:** código pronto, falta a conta da Meta, os modelos aprovados e a publicação com HTTPS
-- ⏳ **Publicação na HostGator** em `app.rossum.com.br/saas/massagista`: workflow pronto, falta criar os repositórios,
-  os Secrets e fazer a primeira instalação (veja [Publicação](#publicação-hostgator))
+- ✅ **Publicação na HostGator** em `app.rossum.com.br/saas/massagista` (27/11/2026, veja [Publicação](#publicação-hostgator))
 - ⬜ Medir a taxa de faltas antes e depois (é o principal argumento de venda)
 
 ### Etapa 2 — Operação
