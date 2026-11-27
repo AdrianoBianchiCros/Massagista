@@ -228,7 +228,7 @@ class EspacoController extends Controller
             $empresa->delete();
         });
 
-        return response()->json(['message' => "Espaço {$empresa->nome} excluída."]);
+        return response()->json(['message' => "{$empresa->nome} excluído."]);
     }
 
     public function reativar(Empresa $empresa): JsonResponse
