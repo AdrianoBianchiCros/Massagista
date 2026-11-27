@@ -1,0 +1,11 @@
+# Documentos de trabalho do Word
+~$*.docx
+
+# Sistema operacional / editores
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/
+
+# Pacotes de publicação (contêm .env de produção)
+deploy/

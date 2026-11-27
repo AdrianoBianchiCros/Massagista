@@ -1,0 +1,23 @@
+# Publicação automática na HostGator a cada push na main (também pode ser disparada à mão em Actions).
+# Os passos ficam no workflow central AdrianoBianchiCros/publicar-hostgator (testes, build, rsync por SSH,
+# migrations e conferência do /up). Detalhes no README, seção Publicação.
+name: Publicar na HostGator
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Nunca duas publicações ao mesmo tempo; a mais nova espera a anterior terminar.
+concurrency:
+  group: publicar-producao
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    uses: AdrianoBianchiCros/publicar-hostgator/.github/workflows/laravel-angular.yml@main
+    with:
+      sistema: massagista
+      # Enquanto a variável PUBLICAR_AUTOMATICO não for true, o push só roda os testes.
+      publicar: ${{ vars.PUBLICAR_AUTOMATICO == 'true' }}
+    secrets: inherit
