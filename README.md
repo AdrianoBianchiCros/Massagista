@@ -347,7 +347,8 @@ ficam intactos) e do painel → `migrate --force`, `config:cache`, `route:cache`
      `ssh-keygen -t ed25519 -f massagista-deploy -N "" -C "github-actions"` e autorizar a `.pub` no cPanel);
    - `SSH_KNOWN_HOSTS`: a **linha da chave ED25519** do servidor (saída de `ssh-keyscan -p PORTA SERVIDOR`, a linha
      `... ssh-ed25519 AAAA...`), **não** a impressão digital `SHA256:...`.
-3. **Variável:** `PUBLICAR_AUTOMATICO` = `true`. Enquanto não for `true`, o push só roda os testes.
+3. **Variável (opcional):** a publicação roda a cada push com os testes passando. Para desligar, criar em
+   **Repository variables** (não no ambiente `producao`) `PUBLICAR_AUTOMATICO` = `false`.
 4. Seguir a [primeira instalação no servidor](#primeira-instalação-no-servidor-uma-vez), que inclui rodar o workflow
    à mão uma vez (a primeira envia o `vendor` inteiro e demora mais).
 

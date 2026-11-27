@@ -57,8 +57,9 @@ jobs:
   publicar:
     name: Publicar
     needs: testes
-    # Só publica depois de configurar o SSH e criar a variável PUBLICAR_AUTOMATICO = true no repositório.
-    if: vars.PUBLICAR_AUTOMATICO == 'true'
+    # Publica sempre que os testes passam. Para desligar, criar a variável de repositório PUBLICAR_AUTOMATICO = false
+    # (em Repository variables: variáveis do ambiente producao não valem aqui, o if é avaliado antes do ambiente).
+    if: vars.PUBLICAR_AUTOMATICO != 'false'
     runs-on: ubuntu-latest
     environment: producao
     steps:
