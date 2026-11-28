@@ -23,7 +23,7 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
 
 ## Onde paramos
 
-*Atualizado em 27/11/2026 · publicado em https://app.rossum.com.br/saas/massagista · 194 testes na API · 9 testes no painel*
+*Atualizado em 27/11/2026 · publicado em https://app.rossum.com.br/saas/massagista · 198 testes na API · 11 testes no painel*
 
 - **Sistema criado a partir da Barbearia (27/11/2026):** todo o código da Barbearia (versão de 23/11/2026, commit
   `028635d`) foi copiado e adaptado:
@@ -43,6 +43,15 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
   como na Barbearia (decisão do dono do produto: cada repositório com o seu envio, sem workflow central). Servidor já
   preparado com `primeira-instalacao.sh` (banco `adri0667_massagista`, pastas, `.env`, `index.php`/`.htaccess`, link
   `storage` e cron, via `servidor/primeira-instalacao.sh`); Secrets cadastrados no GitHub.
+- **Plano Divulgação (27/11/2026):** para clientes parceiros que usam o sistema de graça em troca de divulgá-lo. Na
+  "Vigência do contrato" do cadastro e da renovação (painel do administrador e portal) há a opção **"Divulgação
+  (parceria, sem mensalidade)"**: todos os recursos, sem mensalidade, sem taxa, sem os dias de teste e **sem
+  vencimento** (`empresas.acesso_ate` vazio: sem faturas, avisos ou bloqueio; vale até o administrador suspender ou
+  renovar com um plano pago, que começa no dia). Faturas em aberto são canceladas ao virar parceiro. Sem anexo, gera o
+  **termo de parceria** (`contratos/parceria-divulgacao.blade.php`: uso gratuito em troca de divulgação, prazo
+  indeterminado, encerramento por qualquer parte com 15 dias de aviso, mesmas cláusulas de LGPD; sem revisão
+  jurídica). Listas e detalhe mostram a etiqueta "Divulgação". Testes em `DivulgacaoTest` e `campos-contratacao.spec`.
+
 - **Cor principal e logo no menu (27/11/2026):** a cor escolhida em Configurações agora é a cor dos botões
   principais, títulos em destaque, faixa rolante e detalhes da página pública e do link do cliente (antes só
   pintava detalhes; os botões usavam uma cor fixa). `App\Support\Cores` calcula o texto que vai em cima da cor e
@@ -171,7 +180,7 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
 - Sem terceiros sem consentimento: fontes locais, mapa do Google só após aceite, aviso de cookies com "Recusar".
 - Rodapé com CNPJ e links legais na página do espaço e no login do painel.
 
-**Testes:** 194 testes na API (`php artisan test`) e 9 no painel (`npx ng test --watch=false`), todos passando.
+**Testes:** 198 testes na API (`php artisan test`) e 9 no painel (`npx ng test --watch=false`), todos passando.
 
 ---
 

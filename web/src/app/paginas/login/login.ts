@@ -19,7 +19,7 @@ import { VerSenha } from '../../layout/ver-senha';
           <p class="subtitulo">Painel do massagista: veja os seus horários e a comissão a receber. Entre com o e-mail e a senha que o espaço enviou.</p>
         } @else {
           <h1 class="marca">{{ saudacao }}.<br /><em>Bora abrir a casa?</em></h1>
-          <p class="subtitulo">Entre para abrir a agenda de hoje da seu espaço.</p>
+          <p class="subtitulo">Entre para abrir a agenda de hoje do seu espaço.</p>
         }
 
         @if (acessoVencido && !erro()) {
