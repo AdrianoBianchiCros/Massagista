@@ -23,8 +23,10 @@
     <link href="{{ asset('fonts/fontes.css') }}" rel="stylesheet">
     <style>
         :root {
-            --acento: {{ $empresa->cor_primaria }};
-            --ouro: #cdb28a;
+            --acento: {{ $acento }};
+            --acento-texto: {{ $corTexto }};
+            --acento-escuro: {{ $acentoEscuro }};
+            --ouro: {{ $acentoClaro }};
             --escuro: #101714;
             --creme: #f3efe7;
             --creme-2: #e4ddcf;
@@ -40,7 +42,7 @@
         .topo img { width: 72px; height: 72px; border-radius: 50%; object-fit: cover; margin: 0 auto 10px; display: block; border: 2px solid rgba(255,255,255,.7); }
         .topo strong { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 600; font-size: 2rem; letter-spacing: .01em; }
         .cartao { width: 100%; max-width: 520px; background: #fff; border-radius: 24px; overflow: hidden; box-shadow: 0 40px 80px -30px rgba(0,0,0,.7); animation: entrar .6s cubic-bezier(.2,.8,.2,1); }
-        .listra { height: 6px; background: linear-gradient(90deg, #5f7a63, var(--ouro), #5f7a63); background-size: 200% 100%; animation: correr 6s linear infinite; }
+        .listra { height: 6px; background: linear-gradient(90deg, var(--acento), var(--ouro), var(--acento)); background-size: 200% 100%; animation: correr 6s linear infinite; }
         .corpo { padding: 28px 24px; }
         .selo { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
         .selo::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
@@ -61,7 +63,7 @@
         .botao { display: flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 999px; padding: 15px 22px; font: inherit; font-weight: 700; cursor: pointer; text-decoration: none; background: var(--escuro); color: #fff; transition: transform .15s, opacity .15s; }
         .botao:hover { transform: translateY(-1px); }
         .botao:disabled { opacity: .5; cursor: wait; transform: none; }
-        .botao.ouro { background: var(--ouro); color: #1b1408; }
+        .botao.ouro { background: var(--acento); color: var(--acento-texto); }
         .botao.claro { background: #fff; color: var(--texto); box-shadow: inset 0 0 0 1.5px var(--borda); }
         .botao.perigo { background: #fff; color: var(--erro); box-shadow: inset 0 0 0 1.5px #f3c4c0; }
         .botao.whats { background: #25d366; color: #fff; }
@@ -77,7 +79,7 @@
         .dia.sel small { color: var(--ouro); }
         .horarios { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; margin: 12px 0 16px; }
         .hora { padding: 11px 0; border: 2px solid var(--creme-2); border-radius: 12px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; color: inherit; }
-        .hora.sel, .hora:hover { border-color: var(--acento); background: var(--acento); color: #fff; }
+        .hora.sel, .hora:hover { border-color: var(--acento); background: var(--acento); color: var(--acento-texto); }
         .vazio { color: var(--suave); text-align: center; padding: 14px; background: var(--creme); border-radius: 12px; margin: 12px 0 16px; }
         .rodape { color: rgba(245,241,234,.6); font-size: .88rem; margin-top: 22px; text-align: center; }
         .rodape a { color: #f5f1ea; }

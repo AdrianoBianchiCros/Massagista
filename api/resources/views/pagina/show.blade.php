@@ -33,10 +33,11 @@
     <link rel="preload" as="image" href="{{ $fotoCapa }}">
     <style>
         :root {
-            --acento: {{ $empresa->cor_primaria }};
+            --acento: {{ $acento }};
             --acento-texto: {{ $corTexto }};
             --acento-claro: {{ $acentoClaro }};
-            --ouro: #cdb28a;
+            --ouro: {{ $acentoClaro }};
+            --acento-escuro: {{ $acentoEscuro }};
             --escuro: #101714;
             --escuro-2: #18221e;
             --creme: #f3efe7;
@@ -66,8 +67,8 @@
         .botao:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px var(--acento); }
         .botao:hover::after { transform: translateX(120%); }
         .botao:disabled { opacity: .45; cursor: not-allowed; transform: none; box-shadow: none; }
-        .botao-ouro { background: var(--ouro); color: #1d1a12; }
-        .botao-ouro:hover { box-shadow: 0 12px 30px -10px var(--ouro); }
+        .botao-ouro { background: var(--acento); color: var(--acento-texto); }
+        .botao-ouro:hover { box-shadow: 0 12px 30px -10px var(--acento); }
         .botao-vazado { background: transparent; color: var(--claro); box-shadow: inset 0 0 0 1.5px rgba(245,241,234,.5); }
         .botao-vazado:hover { box-shadow: inset 0 0 0 1.5px var(--claro); }
         .botao-claro { background: #fff; color: var(--texto); box-shadow: inset 0 0 0 1px var(--borda); }
@@ -107,13 +108,13 @@
 
         /* Círculo de respiração: expande e recolhe no ritmo de uma respiração calma */
         .respiro { position: absolute; right: max(20px, calc((100vw - 1120px) / 2 + 20px)); top: calc(50% - 110px); width: 220px; height: 220px; display: grid; place-items: center; animation: aparecer 1.2s .8s both; }
-        .respiro::before, .respiro::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(205,178,138,.55); animation: respirar 8s ease-in-out infinite; }
-        .respiro::after { inset: 34px; background: radial-gradient(circle, rgba(205,178,138,.22), rgba(205,178,138,0) 70%); animation-delay: -4s; }
+        .respiro::before, .respiro::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ouro) 55%, transparent); animation: respirar 8s ease-in-out infinite; }
+        .respiro::after { inset: 34px; background: radial-gradient(circle, color-mix(in srgb, var(--ouro) 22%, transparent), color-mix(in srgb, var(--ouro) 0%, transparent) 70%); animation-delay: -4s; }
         .respiro span { font-size: .74rem; letter-spacing: .3em; text-transform: uppercase; color: var(--claro-suave); animation: respirar-texto 8s ease-in-out infinite; }
         @media (max-width: 820px) { .respiro { display: none; } }
 
         /* ---------- Faixa rolante ---------- */
-        .faixa { background: var(--ouro); color: #1d1a12; overflow: hidden; white-space: nowrap; transform: rotate(-1.5deg) scale(1.03); margin: -24px 0 0; position: relative; z-index: 2; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
+        .faixa { background: var(--acento); color: var(--acento-texto); overflow: hidden; white-space: nowrap; transform: rotate(-1.5deg) scale(1.03); margin: -24px 0 0; position: relative; z-index: 2; box-shadow: 0 20px 40px -20px rgba(0,0,0,.6); }
         .faixa .trilho { display: inline-flex; animation: correr 32s linear infinite; padding: 16px 0; }
         .faixa span { font-family: var(--display); font-style: italic; font-weight: 500; font-size: 1.9rem; letter-spacing: .01em; padding: 0 22px; display: inline-flex; align-items: center; gap: 44px; }
         .faixa span::after { content: "✦"; font-style: normal; font-size: 1rem; }
@@ -123,10 +124,10 @@
         .claro { background: var(--creme); color: var(--texto); }
         .rotulo { display: inline-flex; align-items: center; gap: 12px; font-size: .78rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; color: var(--ouro); margin-bottom: 14px; }
         .rotulo::before { content: ""; width: 34px; height: 2px; background: currentColor; }
-        .claro .rotulo { color: #5f7a63; }
+        .claro .rotulo { color: var(--acento-escuro); }
         h2 { font-family: var(--display); font-weight: 500; font-size: clamp(2.5rem, 6.5vw, 4.3rem); line-height: 1; margin: 0 0 22px; letter-spacing: -.005em; }
         h2 em { font-family: var(--display); font-style: italic; font-weight: 500; color: var(--ouro); }
-        .claro h2 em { color: #5f7a63; }
+        .claro h2 em { color: var(--acento-escuro); }
         .intro { max-width: 560px; color: var(--claro-suave); font-size: 1.08rem; margin: 0 0 48px; }
         .claro .intro { color: var(--suave); }
 
@@ -149,13 +150,13 @@
         }
 
         /* Serviços — cardápio */
-        .servicos { background: radial-gradient(ellipse at top right, rgba(205,178,138,.12), transparent 55%), radial-gradient(ellipse at bottom left, rgba(95,122,99,.18), transparent 50%), var(--escuro); }
+        .servicos { background: radial-gradient(ellipse at top right, color-mix(in srgb, var(--ouro) 12%, transparent), transparent 55%), radial-gradient(ellipse at bottom left, rgba(95,122,99,.18), transparent 50%), var(--escuro); }
         .cardapio { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 64px; }
         .item { display: block; padding: 22px 0; border-bottom: 1px dashed rgba(245,241,234,.16); text-decoration: none; transition: padding .25s, background .25s; }
         .item:hover { padding-left: 12px; }
         .item .linha-item { display: flex; align-items: baseline; gap: 14px; }
         .item h3 { margin: 0; font-size: 1.22rem; font-weight: 600; }
-        .item .pontos { flex: 1; border-bottom: 2px dotted rgba(205,178,138,.4); transform: translateY(-5px); }
+        .item .pontos { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ouro) 40%, transparent); transform: translateY(-5px); }
         .item .valor { font-family: var(--display); font-weight: 600; font-size: 1.9rem; color: var(--ouro); line-height: 1; }
         .item p { margin: 6px 0 0; font-size: .92rem; color: var(--claro-suave); }
         .item .tempo { display: inline-flex; align-items: center; gap: 6px; }
@@ -167,11 +168,11 @@
         .massagista { position: relative; border-radius: 22px; overflow: hidden; aspect-ratio: 3/4; background: linear-gradient(160deg, #26332c, #111714); color: var(--claro); text-decoration: none; display: block; }
         .massagista img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.8,.2,1), filter .5s; filter: saturate(.8); }
         .massagista:hover img { transform: scale(1.07); filter: saturate(1); }
-        .massagista .inicial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-size: 8rem; color: rgba(205,178,138,.35); }
+        .massagista .inicial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--display); font-style: italic; font-size: 8rem; color: color-mix(in srgb, var(--ouro) 35%, transparent); }
         .massagista .info { position: absolute; inset: auto 0 0; padding: 70px 22px 22px; background: linear-gradient(180deg, transparent, rgba(0,0,0,.85)); }
         .massagista strong { display: block; font-family: var(--display); font-size: 2rem; font-weight: 600; line-height: 1.05; }
         .massagista small { color: var(--ouro); font-weight: 500; }
-        .massagista .agendar-com { position: absolute; top: 16px; right: 16px; padding: 8px 14px; border-radius: 999px; background: var(--ouro); color: #1d1a12; font-size: .8rem; font-weight: 700; opacity: 0; transform: translateY(-8px); transition: .3s; }
+        .massagista .agendar-com { position: absolute; top: 16px; right: 16px; padding: 8px 14px; border-radius: 999px; background: var(--acento); color: var(--acento-texto); font-size: .8rem; font-weight: 700; opacity: 0; transform: translateY(-8px); transition: .3s; }
         .massagista:hover .agendar-com { opacity: 1; transform: none; }
 
         /* Galeria */
@@ -194,10 +195,10 @@
         /* ---------- Agendamento ---------- */
         .agendar { background: linear-gradient(180deg, var(--escuro) 0 180px, var(--creme) 180px); padding-top: 0; }
         .cartao-agenda { background: #fff; color: var(--texto); border-radius: 28px; padding: clamp(24px, 5vw, 56px); box-shadow: 0 40px 80px -40px rgba(0,0,0,.55); position: relative; overflow: hidden; }
-        .cartao-agenda::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, #5f7a63, var(--ouro), #5f7a63); background-size: 200% 100%; animation: correr-faixa 6s linear infinite; }
+        .cartao-agenda::before { content: ""; position: absolute; inset: 0 0 auto; height: 6px; background: linear-gradient(90deg, var(--acento-escuro), var(--ouro), var(--acento-escuro)); background-size: 200% 100%; animation: correr-faixa 6s linear infinite; }
         .cabeca-agenda { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 30px; }
         .cabeca-agenda h2 { margin: 0; color: var(--texto); }
-        .cabeca-agenda h2 em { color: #5f7a63; }
+        .cabeca-agenda h2 em { color: var(--acento-escuro); }
         .cabeca-agenda p { margin: 0; color: var(--suave); max-width: 320px; }
         .passos { display: flex; gap: 8px; margin-bottom: 30px; }
         .passos span { flex: 1; height: 5px; border-radius: 5px; background: var(--creme-2); position: relative; overflow: hidden; }
@@ -744,7 +745,7 @@
         if (etapaFinal && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
             new MutationObserver(() => {
                 if (etapaFinal.hidden) return;
-                const cores = ['#cdb28a', '#5f7a63', '#a8c3a0', '#f5f1ea', getComputedStyle(document.documentElement).getPropertyValue('--acento')];
+                const cores = ['#cdb28a', 'var(--acento-escuro)', '#a8c3a0', '#f5f1ea', getComputedStyle(document.documentElement).getPropertyValue('--acento')];
                 for (let i = 0; i < 70; i++) {
                     const c = document.createElement('i');
                     c.className = 'confete';
