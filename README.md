@@ -25,6 +25,11 @@ profissional é o **massagista** (perfil `massagista`; no banco continua `funcio
 
 *Atualizado em 27/11/2026 · publicado em https://app.rossum.com.br/saas/massagista · 198 testes na API · 11 testes no painel*
 
+- **Avisos de vencimento e cron único (29/11/2026):** os e-mails de mensalidade vencendo passaram para o **Portal
+  Admin** (`avisos:vencimento`), que lê os clientes de todos os sistemas e avisa o dono com 15, 7, 3 e 1 dia(s), no
+  dia e no dia seguinte. Aqui saiu o agendamento do `assinaturas:avisos` (o comando ficou só para uso manual).
+  Na HostGator há **um cron só** para todos os SaaS (veja "Cron único" no README do Admin).
+
 - **Sistema criado a partir da Barbearia (27/11/2026):** todo o código da Barbearia (versão de 23/11/2026, commit
   `028635d`) foi copiado e adaptado:
   - "barbearia" virou **espaço** e "barbeiro" virou **massagista** em textos, rotas, classes, telas e testes
@@ -415,11 +420,8 @@ vez, usando a Barbearia como modelo. No Terminal do cPanel: copiar o arquivo par
    ln -s /home4/adri0667/saas/massagista/storage/app/public /home4/adri0667/app.rossum.com.br/saas/massagista/storage
    ```
 8. **Permissões:** 755 nas pastas e 644 nos arquivos (`storage` e `bootstrap/cache` graváveis pelo usuário).
-9. **Cron** (cPanel › Cron Jobs, **uma vez por minuto**, `* * * * *`):
-   ```
-   /opt/cpanel/ea-php83/root/usr/bin/php /home4/adri0667/saas/massagista/artisan schedule:run > /dev/null 2>&1
-   ```
-   Roda os lembretes, os avisos de vencimento e a fila de e-mails.
+9. **Cron:** nada a fazer. A linha única de todos os SaaS (README do Admin, "Cron único") já roda o agendador de
+   cada pasta em `/home4/adri0667/saas/` (lembretes de WhatsApp e fila de e-mails).
 10. **Administrador da plataforma:**
     `cd /home4/adri0667/saas/massagista && /opt/cpanel/ea-php83/root/usr/bin/php artisan admin:criar SEU@EMAIL "Seu Nome"`.
 11. **Conferir:** `https://app.rossum.com.br/saas/massagista/up` mostra "Application up"; entrar em
